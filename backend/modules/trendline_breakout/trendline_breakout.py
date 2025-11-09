@@ -1,11 +1,14 @@
 import numpy as np
 import pandas as pd
-import sys
-import os
 
-# Import trendline automation
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-from trendline.trendline_automation import fit_trendlines_high_low
+try:
+    from modules.trendline.trendline_automation import fit_trendlines_high_low
+except ImportError:
+    # Fallback for direct execution
+    import sys
+    import os
+    sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+    from trendline.trendline_automation import fit_trendlines_high_low
 
 def detect_breakouts(df: pd.DataFrame, lookback=50, breakout_threshold=0.01):
     """

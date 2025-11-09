@@ -8,13 +8,6 @@ import sys
 # Add modules to path
 sys.path.append(os.path.join(os.path.dirname(__file__), 'modules'))
 
-from modules.trendline.trendline_automation import fit_trendlines_single, fit_trendlines_high_low
-from modules.market_structure.local_extreme import local_extremes
-from modules.market_structure.hierarchical_extremes import hierarchical_extremes
-from modules.volatility_hawkes.hawkes import hawkes_strategy
-from modules.technical_analysis.pattern_detector import detect_patterns
-from modules.trendline_breakout.trendline_breakout import detect_breakouts
-
 app = Flask(__name__)
 CORS(app)
 
@@ -23,7 +16,10 @@ CORS(app)
 def get_sample_data():
     """Get sample BTCUSDT data"""
     try:
-        df = pd.read_csv('../data/BTCUSDT3600.csv')
+        # Get the data file path relative to the backend directory
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        data_file = os.path.join(os.path.dirname(base_dir), 'data', 'BTCUSDT3600.csv')
+        df = pd.read_csv(data_file)
         return jsonify({
             'success': True,
             'data': df.to_dict('records')
@@ -51,6 +47,8 @@ def upload_data():
 def detect_trendlines():
     """Detect trendlines using gradient descent"""
     try:
+        from trendline.trendline_automation import fit_trendlines_single, fit_trendlines_high_low
+
         data = request.json
         prices = np.array(data['prices'])
         mode = data.get('mode', 'single')  # 'single' or 'high_low'
@@ -78,6 +76,8 @@ def detect_trendlines():
 def get_market_extremes():
     """Detect local and hierarchical extremes"""
     try:
+        from market_structure.local_extreme import local_extremes
+
         data = request.json
         prices = np.array(data['prices'])
         window = data.get('window', 5)
@@ -98,6 +98,8 @@ def get_market_extremes():
 def get_hierarchical_extremes():
     """Detect hierarchical extremes across timeframes"""
     try:
+        from market_structure.hierarchical_extremes import hierarchical_extremes
+
         data = request.json
         prices = np.array(data['prices'])
         windows = data.get('windows', [5, 10, 20])
@@ -117,6 +119,8 @@ def get_hierarchical_extremes():
 def detect_ta_patterns():
     """Detect technical analysis patterns"""
     try:
+        from technical_analysis.pattern_detector import detect_patterns
+
         data = request.json
         df = pd.DataFrame(data['candles'])
 
@@ -134,6 +138,8 @@ def detect_ta_patterns():
 def detect_trendline_breakouts():
     """Detect trendline breakouts"""
     try:
+        from trendline_breakout.trendline_breakout import detect_breakouts
+
         data = request.json
         df = pd.DataFrame(data['candles'])
 
@@ -151,6 +157,8 @@ def detect_trendline_breakouts():
 def analyze_hawkes():
     """Analyze volatility using Hawkes process"""
     try:
+        from volatility_hawkes.hawkes import hawkes_strategy
+
         data = request.json
         df = pd.DataFrame(data['candles'])
 
@@ -174,7 +182,7 @@ def run_mcpt():
         n_permutations = data.get('n_permutations', 1000)
 
         # Import and run MCPT
-        from modules.mcpt.mcpt_runner import run_permutation_test
+        from mcpt.mcpt_runner import run_permutation_test
 
         results = run_permutation_test(df, strategy_type, n_permutations)
 
