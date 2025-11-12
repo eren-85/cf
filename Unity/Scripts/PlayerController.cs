@@ -11,9 +11,9 @@ public class PlayerController : MonoBehaviour
     [Header("Delik Kontrolü")]
     public float currentHoleY = 0f;
     public float currentHoleHeight = 0f;
+    public bool isMouseDown = false; // Public - Wall.cs erişebilmeli
 
     private GameManager gameManager;
-    private bool isMouseDown = false;
 
     private void Start()
     {

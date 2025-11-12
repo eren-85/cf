@@ -4,12 +4,14 @@ Duvarları delik açarak geç! Oyuncu sabit, duvarlar akıyor.
 
 Kontroller:
 - Fare hareketi: Delik Y konumunu ayarla
-- Sol tık basılı tut: Delik büyüt
-- Sol tık bırak: Delik küçülür
+- Sol tık BASILI TUT: Her duvara PUNCH yap! (delik büyür + duvara kaydeder)
+- Sol tık BIRAK: Delik küçülür, punch yapılmaz
 - Q: Yarı Zaman (2 sn bullet-time) - Yavaşlatır
-- W: Acil Tünel (sıradaki duvara otomatik delik)
+- W: Acil Tünel (sıradaki duvara otomatik punch)
 - E: Delik Takviye (max delik boyu +%50)
 - R: Ölünce yeniden başlat
+
+ÖNEMLİ: Her duvara manuel olarak PUNCH (basılı tut) yapmalısın!
 """
 
 import pygame
@@ -205,9 +207,10 @@ class Game:
             wall.speed = self.speed
             wall.update(bt_dt)
 
-            # Imprint zone'da otomatik imprint
-            if not wall.imprinted and IMPRINT_L < wall.x < IMPRINT_R:
-                wall.try_imprint(self.hole_y, max(BASE_GAP, int(self.hole_h)))
+            # MANUEL PUNCH: Sadece mouse BASILIYKEN imprint yap!
+            if self.mouse_down:
+                if not wall.imprinted and IMPRINT_L < wall.x < IMPRINT_R:
+                    wall.try_imprint(self.hole_y, max(BASE_GAP, int(self.hole_h)))
 
             # Çarpışma kontrolü
             if not wall.passed and wall.x + WALL_W < PLAYER_X:

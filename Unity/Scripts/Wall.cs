@@ -44,10 +44,13 @@ public class Wall : MonoBehaviour
         // Sola hareket et
         transform.position += Vector3.left * speed * Time.deltaTime;
 
-        // Imprint zone kontrolü
+        // MANUEL PUNCH: Sadece oyuncu mouse basılıyken imprint yap!
         if (!isImprinted && transform.position.x > imprintLeft && transform.position.x < imprintRight)
         {
-            TryAutoImprint();
+            if (gameManager.player.isMouseDown)
+            {
+                TryAutoImprint();
+            }
         }
 
         // Çarpışma kontrolü

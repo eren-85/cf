@@ -28,12 +28,14 @@ python punch_path.py
 ### Kontroller
 
 - **Fare hareketi**: Delik Y konumunu ayarla
-- **Sol tık basılı tut**: Delik büyüt
-- **Sol tık bırak**: Delik küçülür
+- **Sol tık BASILI TUT**: Her duvara PUNCH yap! (delik büyür + duvara kaydeder)
+- **Sol tık BIRAK**: Delik küçülür, punch yapılmaz
 - **Q**: Yarı Zaman (2 sn bullet-time) - Oyunu yavaşlatır
-- **W**: Acil Tünel (sıradaki duvara otomatik delik açar)
+- **W**: Acil Tünel (sıradaki duvara otomatik punch)
 - **E**: Delik Takviye (max delik boyu +%50)
 - **R**: Ölünce yeniden başlat
+
+**ÖNEMLİ:** Her duvara manuel olarak PUNCH (basılı tut) yapmalısın! Pasif beklersen duvarlar açılmaz.
 
 ## 📁 Proje Yapısı
 
@@ -60,12 +62,13 @@ punch-path/
 ### Temel Mekanik
 
 1. **Duvar Akışı**: Duvarlar sağdan sola sürekli akar
-2. **Imprint Zone**: Ekranın %50-68 bölgesi - duvara delik kaydedilir
+2. **Imprint Zone**: Ekranın %50-68 bölgesi - bu bölgede PUNCH yapabilirsin
 3. **Delik Kontrolü**:
-   - Basılı tut: 220/sn hızla büyür
-   - Bırak: 110/sn hızla küçülür
+   - **PUNCH (basılı tut)**: Hem delik 220/sn hızla büyür HEM DE imprint zone'daki duvara kaydedilir
+   - **Bırak**: Delik 110/sn hızla küçülür, punch yapılmaz
    - Max boyut: 180px (boost ile 270px)
-4. **Çarpışma**: Oyuncu delik dışına çıkarsa ölür
+4. **Manuel Punch Gerekli**: Her duvara aktif olarak tıklayıp punch yapmalısın!
+5. **Çarpışma**: Oyuncu delik dışına çıkarsa ölür
 
 ### Zorluk Sistemi
 

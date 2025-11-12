@@ -153,8 +153,15 @@ GameManager objesini seç, Inspector'da:
 
 1. Play butonuna bas
 2. Fare ile delik kontrolünü test et
-3. Q/W/E tuşları ile boost'ları test et
-4. Duvar geçişlerini ve çarpışmaları kontrol et
+3. **ÖNEMLİ**: Sol tık BASILI tutarak her duvara PUNCH yapmalısın! Pasif beklersen duvarlar açılmaz
+4. Q/W/E tuşları ile boost'ları test et
+5. Duvar geçişlerini ve çarpışmaları kontrol et
+
+### Manuel Punch Mekaniği
+
+- Oyuncu mouse basılı tutmalı ki imprint zone'daki duvarlara punch yapabilsin
+- Eğer mouse basılı değilse duvar açılmaz ve oyuncu ölür
+- Bu aktif oynanış gerektirir!
 
 ## Notlar
 
