@@ -1,0 +1,206 @@
+{
+  "shop_version": "1.0.0",
+  "currency": {
+    "soft": "coin",
+    "hard": "TL"
+  },
+  "products": [
+    {
+      "id": "pp.continue.1",
+      "name": "Tek Devam Hakkı",
+      "description": "Run içinde 1 kez kaldığın yerden devam",
+      "type": "consumable",
+      "price_tl": 1,
+      "price_coin": null,
+      "reward": {
+        "continue": 1
+      },
+      "ad_alternative": true,
+      "max_per_run": 2,
+      "icon": "icon_continue"
+    },
+    {
+      "id": "pp.continue.3",
+      "name": "3'lü Devam Paketi",
+      "description": "3 adet devam hakkı - en çok satan",
+      "type": "consumable",
+      "price_tl": 2,
+      "price_coin": null,
+      "reward": {
+        "continue": 3
+      },
+      "ad_alternative": false,
+      "best_seller": true,
+      "icon": "icon_continue_3"
+    },
+    {
+      "id": "pp.boost.coinmini",
+      "name": "Mini Hızlandırıcı",
+      "description": "5 dk boyunca coin kazancı x1.5",
+      "type": "consumable",
+      "price_tl": 1,
+      "price_coin": 150,
+      "duration_seconds": 300,
+      "reward": {
+        "coin_multiplier": 1.5
+      },
+      "ad_alternative": true,
+      "stackable": false,
+      "icon": "icon_coin_boost"
+    },
+    {
+      "id": "pp.boost.holeplus.3",
+      "name": "Delik Takviye x3",
+      "description": "Max delik boyu +%50 (3 adet)",
+      "type": "consumable",
+      "price_tl": 2,
+      "price_coin": 200,
+      "reward": {
+        "holeplus": 3
+      },
+      "ad_alternative": true,
+      "icon": "icon_hole_boost"
+    },
+    {
+      "id": "pp.pass.mini3",
+      "name": "Günlük Mini Pass (3 gün)",
+      "description": "Coin +%20, günlük +1 görev slotu, reklam %50 azalır",
+      "type": "pass",
+      "price_tl": 3,
+      "price_coin": null,
+      "duration_days": 3,
+      "benefits": {
+        "coin_multiplier": 1.2,
+        "daily_quest_slots": 1,
+        "ad_reduction": 0.5
+      },
+      "icon": "icon_mini_pass"
+    },
+    {
+      "id": "pp.pass.weekly7",
+      "name": "Haftalık Pass Lite (7 gün)",
+      "description": "Coin +%30, günlük 1 devam hediye, reklam kapalı",
+      "type": "pass",
+      "price_tl": 5,
+      "price_coin": null,
+      "duration_days": 7,
+      "benefits": {
+        "coin_multiplier": 1.3,
+        "daily_continue": 1,
+        "ad_free": true
+      },
+      "best_value": true,
+      "icon": "icon_weekly_pass"
+    },
+    {
+      "id": "pp.starter",
+      "name": "Başlangıç Seti",
+      "description": "5 devam + 1 kozmetik (açık listeden seçmeli)",
+      "type": "bundle",
+      "price_tl": 3,
+      "price_coin": null,
+      "reward": {
+        "continue": 5,
+        "cosmetic_choice": 1
+      },
+      "first_time_only": true,
+      "icon": "icon_starter"
+    },
+    {
+      "id": "pp.cosmetic.bundle1",
+      "name": "Kozmetik Paketi",
+      "description": "6 parça kozmetik (renk/iz/ikon) - sadece görsel",
+      "type": "cosmetic",
+      "price_tl": 5,
+      "price_coin": 300,
+      "reward": {
+        "cosmetics": [
+          "skin_red",
+          "skin_blue",
+          "trail_neon",
+          "trail_sparkle",
+          "icon_star",
+          "icon_crown"
+        ]
+      },
+      "no_advantage": true,
+      "icon": "icon_cosmetic"
+    }
+  ],
+  "boost_items": [
+    {
+      "id": "boost_hole_takviye",
+      "name": "Delik Takviye",
+      "description": "60 sn boyunca max delik boyu +%50",
+      "price_tl": 1,
+      "price_coin": 80,
+      "duration_seconds": 60,
+      "effect": {
+        "max_hole_multiplier": 1.5
+      },
+      "ad_alternative": true
+    },
+    {
+      "id": "boost_acil_tunel",
+      "name": "Acil Tünel",
+      "description": "Bir yaklaşan duvara otomatik optimum boşluk açar",
+      "price_tl": 2,
+      "price_coin": 100,
+      "uses": 1,
+      "effect": {
+        "auto_hole": true
+      },
+      "ad_alternative": true
+    },
+    {
+      "id": "boost_yari_zaman",
+      "name": "Yarı Zaman",
+      "description": "2 sn bullet-time görsel efektle",
+      "price_tl": 1,
+      "price_coin": 100,
+      "duration_seconds": 2,
+      "effect": {
+        "time_scale": 0.35
+      },
+      "ad_alternative": true
+    }
+  ],
+  "economy": {
+    "coin_earn_rate_per_minute": 15,
+    "cosmetic_price_range": [100, 300],
+    "consumable_price_range": [80, 150],
+    "daily_ad_limit": 3,
+    "continue_max_per_run": 2
+  },
+  "daily_quests": [
+    {
+      "id": "quest_survive_60",
+      "description": "60 saniye hayatta kal",
+      "reward_coins": 50,
+      "reward_booster": "random"
+    },
+    {
+      "id": "quest_perfect_holes_3",
+      "description": "3 mükemmel delik aç",
+      "reward_coins": 75,
+      "reward_booster": "random"
+    },
+    {
+      "id": "quest_walls_30",
+      "description": "30 duvar geç",
+      "reward_coins": 100,
+      "reward_booster": "holeplus"
+    }
+  ],
+  "streak_rewards": {
+    "description": "Ard arda günlerde mini pass parçaları",
+    "days_required": 3,
+    "reward": "mini_pass_1day"
+  },
+  "balance_notes": {
+    "booster_effects": "20-30% aralığında - kurtarıcı ama kazandırıcı değil",
+    "no_lootbox": "Kozmetik seçmeli - şeffaf sistem",
+    "ad_alternative": "Her paralı öğeye reklamla erişim - günde 3 defa",
+    "f2p_friendly": "Tüm içerik coin ile de alınabilir"
+  }
+}
